@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hoosier Haul Heroes</title>
+<style>
+body {
+  font-family: Arial;
+  background: #0f0f0f;
+  color: white;
+  text-align: center;
+}
+h1 {
+  color: orange;
+}
+.section {
+  margin: 15px 0;
+}
+button {
+  width: 90%;
+  padding: 14px;
+  margin: 5px;
+  font-size: 18px;
+  border: none;
+  border-radius: 10px;
+  background: orange;
+  color: black;
+  font-weight: bold;
+}
+.total {
+  font-size: 32px;
+  color: lime;
+  margin-top: 15px;
+}
+.breakdown {
+  font-size: 14px;
+  color: #ccc;
+  margin-top: 10px;
+}
+.action-btn {
+  background: lime;
+  color: black;
+}
+.reset-btn {
+  background: red;
+  color: white;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Hoosier Haul Heroes</h1>
+
+<div class="section">
+<h3>Base Load</h3>
+<button onclick="setBase(100,'1/8 Load')">1/8 ($100)</button>
+<button onclick="setBase(175,'1/4 Load')">1/4 ($175)</button>
+<button onclick="setBase(300,'1/2 Load')">1/2 ($300)</button>
+<button onclick="setBase(425,'3/4 Load')">3/4 ($425)</button>
+<button onclick="setBase(550,'Full Load')">Full ($550)</button>
+</div>
+
+<div class="section">
+<h3>Add Items</h3>
+<button onclick="add(75,'Mattress')">Mattress</button>
+<button onclick="add(100,'Couch')">Couch</button>
+<button onclick="add(100,'Fridge')">Fridge</button>
+<button onclick="add(100,'Washer/Dryer')">Washer/Dryer</button>
+<button onclick="add(500,'Hot Tub')">Hot Tub</button>
+</div>
+
+<div class="section">
+<h3>Difficulty</h3>
+<button onclick="add(0,'Easy')">Easy</button>
+<button onclick="add(50,'Medium')">Medium</button>
+<button onclick="add(100,'Hard')">Hard</button>
+</div>
+
+<div class="section">
+<h3>Extras</h3>
+<button onclick="add(50,'Same Day')">Same Day</button>
+<button onclick="add(50,'Distance')">Distance</button>
+<button onclick="add(100,'Heavy Debris')">Heavy Debris</button>
+</div>
+
+<div class="total">$<span id="total">0</span></div>
+
+<div class="breakdown" id="breakdown"></div>
+
+<br>
+
+<button class="action-btn" onclick="sendQuote()">📩 Send Quote</button>
+<button class="reset-btn" onclick="reset()">Reset</button>
+
+<script>
+let total = 0;
+let breakdown = [];
+
+function setBase(val,label){
+  total = val;
+  breakdown = ["Base: " + label + " ($"+val+")"];
+  update();
+}
+
+function add(val,label){
+  total += val;
+  breakdown.push(label + " (+$"+val+")");
+  update();
+}
+
+function update(){
+  document.getElementById("total").innerText = total;
+  document.getElementById("breakdown").innerHTML = breakdown.join("<br>");
+}
+
+function reset(){
+  total = 0;
+  breakdown = [];
+  update();
+}
+
+function sendQuote(){
+  let message = "Hoosier Haul Heroes Quote:\n\n" + breakdown.join("\n") + "\n\nTotal: $" + total + "\n\nYou Call. We Haul. It's Gone.";
+  window.location.href = "sms:?body=" + encodeURIComponent(message);
+}
+</script>
+
+</body>
+</html>
